@@ -1,0 +1,86 @@
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+figure {
+  background-color: #ffffff;
+  border: 2px solid #cccccc;
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+figure figcaption,
+figure p {
+  color: #333333;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+@media screen and (min-width: 772px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  figure img {
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .gallery figure:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .gallery figure:last-child {
+    grid-column: span 1;
+  }
+
+  .gallery figure:nth-child(3n) {
+    grid-column: span 2;
+  }
+
+  figure img {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #ffffff;
+  }
+
+  figure {
+    background-color: #222222;
+    border: 2px solid #000000;
+  }
+
+  figure figcaption,
+  figure p {
+    color: #ffff80;
+  }
+}
