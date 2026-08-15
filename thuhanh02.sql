@@ -1,33 +1,43 @@
+1 select city ,count(*) as so_luong
+from customers
+group by city
+2 select 
+		  customerNumber,
+          SUM(amount) as  tong_tien
+          from payments
+          group by customerNumber
+3 select officeCode,employeeNumber from employees 
 
-create table productlines(
-productLine varchar (50) not null,
-textDestscription Varchar(4000)  NULL,
-htmlDestscription mediumtext,
-image Mediumblob null,
-constraint pr_Line primary key (productLine)
-);
-create table offices(
-officeCode varchar(10) not null,
-city Varchar(50) not null,
-phone varchar(50) not null,
-addressLine1 varchar(50) not null,
-addressLine2 varchar(50) null,
-state varchar(50) null,
-country varchar(50) not null,
-postalCode varchar(15) not null ,
-territory varchar(10) not null,
-constraint of_Code primary key (officeCode),
-constraint PH unique (phone)
-);
-create table products (
-productCode varchar(15) not null primary key,
-productName varchar(70) not null,
-productLine varchar(50),
-productScale varchar(10),
-productVendor varchar(50),
-productDescription TEXT,
-quantityInStock SMALLint,
-buyPrice Decimal(10,2),
-MSRP DECIMAL(10,2),
-foreign key (productLine) references productlines (productLine)
-)
+4 select  customerNumber,count(orderNumber) as so_luong
+  from orders
+  group by customerNumber
+  
+5 select sum(quantityOrdered) as tong_HANG,
+         productCode
+         from orderdetails
+         group by productCode
+    
+6 select orderNumber,sum(quantityOrdered * priceEach) as tong_tien1don  from orderdetails group by orderNumber
+select * from products
+7 select  productLine,count( productLine) as tong_xe
+from products
+group by productLine 
+
+select productLine,count(*) as tong_xe
+from products
+group by productLine 
+8 select avg(creditLimit) as trungbinh_tindung,country
+         from customers
+         group by country
+         select * from payments
+9 SELECT 
+    customerNumber,
+    YEAR(paymentDate) AS nam,
+    SUM(amount) AS tong_chi
+FROM payments
+GROUP BY customerNumber, YEAR(paymentDate);
+10 select orderNumber,sum(quantityOrdered * priceEach) as tong
+from orderdetails
+group by orderNumber
+order by tong desc
+limit 1
